@@ -1,0 +1,39 @@
+name: Deploy static site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download site package
+        run: |
+          curl --retry 5 --retry-delay 5 --fail -L \
+            "https://efqoht-ip-171-11-196-17.tunnelmole.net/github-site.zip" \
+            -o site.zip
+          mkdir -p public
+          unzip -q site.zip -d public
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
