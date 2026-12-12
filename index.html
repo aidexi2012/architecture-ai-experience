@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="人为主导，AI 辅助：一份关于建筑表现、条件生成与建筑动画的交互式视觉提案。"
+    />
+    <meta name="theme-color" content="#12130f" />
+    <title>人为主导，AI 辅助｜建筑表现交互提案</title>
+    <link rel="preload" href="assets/hero-garden.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span class="brand-copy">
+          <strong>人为主导 · AI 辅助</strong>
+          <small>ARCHITECTURAL VISUAL PRACTICE</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="打开导航"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-nav-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="页面导航" data-nav>
+        <a href="#judgement">判断</a>
+        <a href="#tools">工具</a>
+        <a href="#prompt">提示词</a>
+        <a href="#storyboard">分镜</a>
+        <a href="#iteration">对比</a>
+        <a href="#motion">成片</a>
+        <a href="#gallery">作品</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="assets/hero-garden.webp"
+            alt=""
+            width="2400"
+            height="1266"
+            data-hero-image
+          />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow">
+            <span>HUMAN-LED · AI-ASSISTED</span>
+            <span>2026 / VISUAL DESIGN CENTRE</span>
+          </p>
+          <h1 id="hero-title">
+            建筑先成立
+            <span>表达才自由</span>
+          </h1>
+          <div class="hero-lower">
+            <p class="hero-lead">
+              生成模型擅长在受控条件下扩展材质、光影与环境方案；
+              几何正确性、审美取舍和交付责任，仍由人设定并验收。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#judgement">
+                进入判断链
+                <span aria-hidden="true">↘</span>
+              </a>
+              <button class="button button-ghost" type="button" data-open-hotspot="0">
+                看看画面里有什么
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-hotspots" aria-label="画面观察点">
+          <button
+            class="hotspot hotspot-1"
+            type="button"
+            data-hotspot
+            data-title="结构先由人确认"
+            data-copy="层高、轴网、构件数量与相机矩阵先回到模型核对。画面里的建筑，不靠模型猜。"
+            data-tag="01 / GEOMETRY"
+            aria-expanded="false"
+          >
+            <span class="hotspot-dot"></span>
+            <span class="hotspot-label">形体锁定</span>
+          </button>
+          <button
+            class="hotspot hotspot-2"
+            type="button"
+            data-hotspot
+            data-title="叙事由人编排"
+            data-copy="人物状态、视线落点和空间动线决定观众先看到什么，也是画面故事感的来源。"
+            data-tag="02 / NARRATIVE"
+            aria-expanded="false"
+          >
+            <span class="hotspot-dot"></span>
+            <span class="hotspot-label">人物动线</span>
+          </button>
+          <button
+            class="hotspot hotspot-3"
+            type="button"
+            data-hotspot
+            data-title="光影由人取舍"
+            data-copy="AI 可以快速比较时段与光位，但是否符合设计意图、材质是否成立，需要人判断。"
+            data-tag="03 / LIGHT"
+            aria-expanded="false"
+          >
+            <span class="hotspot-dot"></span>
+            <span class="hotspot-label">光位选择</span>
+          </button>
+          <button
+            class="hotspot hotspot-4"
+            type="button"
+            data-hotspot
+            data-title="细节由人验收"
+            data-copy="材质物理性、边缘一致性与色彩管理在最后一层收口。最终交付仍由人负责。"
+            data-tag="04 / DELIVERY"
+            aria-expanded="false"
+          >
+            <span class="hotspot-dot"></span>
+            <span class="hotspot-label">材质验收</span>
+          </button>
+        </div>
+
+        <aside class="hotspot-panel" aria-live="polite" data-hotspot-panel>
+          <button
+            class="hotspot-panel-close"
+            type="button"
+            aria-label="关闭观察点"
+            data-close-hotspot
+          >
+            ×
+          </button>
+          <span class="hotspot-panel-tag" data-hotspot-tag>01 / GEOMETRY</span>
+          <h2 data-hotspot-title>结构先由人确认</h2>
+          <p data-hotspot-copy>
+            层高、轴网、构件数量与相机矩阵先回到模型核对。画面里的建筑，不靠模型猜。
+          </p>
+        </aside>
+
+        <div class="hero-footer">
+          <p>工具会换，判断不会。</p>
+          <a href="#judgement" class="scroll-cue" aria-label="向下滚动">
+            <span>SCROLL TO READ</span>
+            <i aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="manifesto section-reveal" aria-labelledby="manifesto-title">
+        <p class="section-index">00 / POSITION</p>
+        <div class="manifesto-layout">
+          <h2 id="manifesto-title">
+            AI 扩大候选
+            <span>人守住判断</span>
+          </h2>
+          <div class="manifesto-copy">
+            <p>
+              这套流程只回答一件事：怎样把人的判断编码为模型可执行的约束。
+            </p>
+            <ul class="principle-list" aria-label="三项原则">
+              <li><span>01</span>几何正确性</li>
+              <li><span>02</span>审美取舍</li>
+              <li><span>03</span>最终交付</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section judgement-section" id="judgement" aria-labelledby="judgement-title">
+        <div class="section-heading section-reveal">
+          <div>
+            <p class="section-index">01 / THE JUDGEMENT LOOP</p>
+            <h2 id="judgement-title">
+              六步，把人的判断
+              <span>变成可执行的条件</span>
+            </h2>
+          </div>
+          <p class="section-note">
+            点击左侧步骤。图像、方法与风险边界同步切换。
+          </p>
+        </div>
+
+        <div class="judgement-layout section-reveal">
+          <div class="judgement-stage">
+            <img
+              src="assets/judgement-01-frame.webp"
+              alt="白模锁形后的建筑表现"
+              width="1600"
+              height="1200"
+              data-stage-image
+            />
+            <div class="stage-scrim" aria-hidden="true"></div>
+            <div class="stage-topline">
+              <span data-stage-index>01 / 06</span>
+              <span>HUMAN CHECKPOINT</span>
+            </div>
+            <div class="stage-caption">
+              <p data-stage-kicker>结构判断</p>
+              <h3 data-stage-title>先锁几何，再让模型搜索表达</h3>
+              <p data-stage-description>
+                形体、层高、分格与相机关系回到模型确认；生成层不改变拓扑。
+              </p>
+            </div>
+          </div>
+
+          <div class="judgement-steps" role="tablist" aria-label="六步判断链">
+            <button
+              class="step-button is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-step="0"
+              data-image="assets/judgement-01-frame.webp"
+              data-alt="白模锁形后的建筑表现"
+              data-kicker="结构判断"
+              data-title="先锁几何，再让模型搜索表达"
+              data-description="形体、层高、分格与相机关系回到模型确认；生成层不改变拓扑。"
+            >
+              <span class="step-number">01</span>
+              <span class="step-copy">
+                <strong>结构判断</strong>
+                <small>几何基准 · 相机矩阵</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="step-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-step="1"
+              data-image="assets/judgement-02-frame.webp"
+              data-alt="黄昏阳台建筑表现"
+              data-kicker="审美定调"
+              data-title="先定义基准，再判断好不好"
+              data-description="构图、色温、反射与材质响应先建立评价标准，模型只扩大候选数量。"
+            >
+              <span class="step-number">02</span>
+              <span class="step-copy">
+                <strong>审美定调</strong>
+                <small>风格锚 · 材质谱系</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="step-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-step="2"
+              data-image="assets/judgement-03-frame.webp"
+              data-alt="商业内街建筑表现"
+              data-kicker="叙事表达"
+              data-title="先给视线一个落点"
+              data-description="从受众、空间体验与信息层级倒推机位、光线与节奏，让画面只回答一个问题。"
+            >
+              <span class="step-number">03</span>
+              <span class="step-copy">
+                <strong>叙事表达</strong>
+                <small>视线路径 · 机位节奏</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="step-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-step="3"
+              data-image="assets/judgement-04-frame.webp"
+              data-alt="条件控制图"
+              data-kicker="可执行描述"
+              data-title="把意图写成有优先级的约束"
+              data-description="深度、线稿、法线与材质 ID 共同限定可改变的变量，冲突时回到控制输入修正。"
+            >
+              <span class="step-number">04</span>
+              <span class="step-copy">
+                <strong>条件约束</strong>
+                <small>Depth · Canny · Normal</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="step-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-step="4"
+              data-image="assets/judgement-05-frame.webp"
+              data-alt="雨后连廊建筑表现"
+              data-kicker="局部辅助"
+              data-title="只在蒙版内修复，不让主体漂移"
+              data-description="人物、植被、天空与反射分开生成，再统一光比、边缘与色彩，单层迭代不影响主体。"
+            >
+              <span class="step-number">05</span>
+              <span class="step-copy">
+                <strong>局部辅助</strong>
+                <small>分层蒙版 · 局部重绘</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="step-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-step="5"
+              data-image="assets/judgement-06-frame.webp"
+              data-alt="阳台人视建筑表现"
+              data-kicker="人工收口"
+              data-title="最后一关，永远由人验收"
+              data-description="逐层核对遮挡、计数、拓扑、材质物理性、色温与光照方向，问题按层级回到源头修复。"
+            >
+              <span class="step-number">06</span>
+              <span class="step-copy">
+                <strong>人工收口</strong>
+                <small>一致性 · 可控交付</small>
+              </span>
+              <span class="step-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tools-section" id="tools" aria-labelledby="tools-title">
+        <div class="section tools-inner">
+          <div class="section-heading section-reveal">
+            <div>
+              <p class="section-index">02 / TOOL ROUTES</p>
+              <h2 id="tools-title">
+                先定控制目标
+                <span>再选择工具路径</span>
+              </h2>
+            </div>
+            <p class="section-note">
+              工具按任务分工，不按热度堆叠。选择目标后，查看对应流程、输入条件与人工验收点。
+            </p>
+          </div>
+
+          <div class="tool-route section-reveal">
+            <div class="tool-route-tabs" role="tablist" aria-label="选择工具使用目标">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="is-active"
+                data-tool-route="mood"
+              >
+                <span>01</span>
+                <strong>快速比较氛围</strong>
+                <small>方案初期 / 探索候选</small>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tool-route="shape"
+              >
+                <span>02</span>
+                <strong>控制建筑形体</strong>
+                <small>几何优先 / 不允许漂移</small>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tool-route="finish"
+              >
+                <span>03</span>
+                <strong>达到交付清晰度</strong>
+                <small>高分辨率 / 局部修复</small>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tool-route="motion"
+              >
+                <span>04</span>
+                <strong>生成可用的镜头</strong>
+                <small>首尾帧 / 相机轨迹</small>
+              </button>
+            </div>
+
+            <div class="tool-route-panels">
+              <article class="tool-route-panel is-active" data-tool-panel="mood">
+                <div class="tool-route-image">
+                  <img
+                    src="assets/gallery-street.webp"
+                    alt="城市街角氛围方案示意"
+                    width="2200"
+                    height="1228"
+                  />
+                  <span>REFERENCE-DRIVEN</span>
+                </div>
+                <div class="tool-route-content">
+                  <p class="tool-route-kicker">适合：方案比较、材质与光位初步探索</p>
+                  <h3>用参考图与风格锚，控制候选不要跑偏</h3>
+                  <p>
+                    把目标机位、参考图、材质谱系和色温写成一组条件，再批量生成候选。
+                    CFG 控制提示词约束强度，负向词用于排除不想要的天空、植被和材质响应。
+                  </p>
+                  <div class="tool-chain" aria-label="推荐工具链">
+                    <span>参考图</span><i>→</i><span>Midjourney / FLUX</span><i>→</i
+                    ><span>候选比较</span>
+                  </div>
+                  <div class="tool-check">
+                    <span>人工验收</span>
+                    <p>先确认构图、色温和材质是否符合视觉基准，再决定是否进入精确控制。</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tool-route-panel" data-tool-panel="shape" hidden>
+                <div class="tool-route-image">
+                  <img
+                    src="assets/judgement-constraint.webp"
+                    alt="线稿与几何条件控制示意"
+                    width="2000"
+                    height="1334"
+                  />
+                  <span>CONDITION-LOCKED</span>
+                </div>
+                <div class="tool-route-content">
+                  <p class="tool-route-kicker">适合：白模之后、需要锁定形体的生成</p>
+                  <h3>先求解相机与几何，再把条件送入模型</h3>
+                  <p>
+                    先由 SketchUp、Rhino 或其他建模工具确认轴网、层高、构件和相机矩阵。
+                    再用深度、线稿、法线与语义分割限制模型可改变的变量。
+                  </p>
+                  <div class="tool-chain" aria-label="推荐工具链">
+                    <span>几何底稿</span><i>→</i><span>ComfyUI + ControlNet</span><i>→</i
+                    ><span>局部重绘</span>
+                  </div>
+                  <div class="tool-check">
+                    <span>人工验收</span>
+                    <p>每次生成后回到模型核对遮挡、计数、拓扑与投影一致性。</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tool-route-panel" data-tool-panel="finish" hidden>
+                <div class="tool-route-image">
+                  <img
+                    src="assets/gallery-facade.webp"
+                    alt="高分辨率建筑立面细节示意"
+                    width="2200"
+                    height="2750"
+                  />
+                  <span>DETAIL-PASS</span>
+                </div>
+                <div class="tool-route-content">
+                  <p class="tool-route-kicker">适合：主体已选定、进入成图收口</p>
+                  <h3>先重建分辨率，再修复边缘与局部材质</h3>
+                  <p>
+                    放大不是最后一步润色，而是按区域重新建立信息。先统一分辨率，再通过
+                    蒙版修复幕墙、石材、人物与植被，避免全图一次性“变清晰”。
+                  </p>
+                  <div class="tool-chain" aria-label="推荐工具链">
+                    <span>已选定底图</span><i>→</i><span>Magnific / Topaz</span><i>→</i
+                    ><span>局部重绘</span>
+                  </div>
+                  <div class="tool-check">
+                    <span>人工验收</span>
+                    <p>检查材质物理性、边缘是否重复、拼缝是否连续，以及色温是否被放大处理改变。</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tool-route-panel" data-tool-panel="motion" hidden>
+                <div class="tool-route-image">
+                  <img
+                    src="assets/story-04.webp"
+                    alt="可转换为建筑动画镜头的黄昏屋顶场景"
+                    width="2200"
+                    height="1093"
+                  />
+                  <span>SEQUENCE-LOCKED</span>
+                </div>
+                <div class="tool-route-content">
+                  <p class="tool-route-kicker">适合：静帧已通过、进入单镜动画</p>
+                  <h3>用首尾帧锁边界，用轨迹控制运动</h3>
+                  <p>
+                    先用同一机位确定静帧，再指定单一主运动和运动强度。镜头拆成 5–10 秒
+                    的段落，检查接缝处的几何、光比、方向与色温。
+                  </p>
+                  <div class="tool-chain" aria-label="推荐工具链">
+                    <span>首尾静帧</span><i>→</i><span>可灵 / Seedance / Runway</span><i>→</i
+                    ><span>剪辑与校色</span>
+                  </div>
+                  <div class="tool-check">
+                    <span>人工验收</span>
+                    <p>闪烁、形变、背景漂移和多轨迹冲突不能留到成片。</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="tool-library section-reveal">
+            <div class="tool-library-heading">
+              <p class="section-index">SIX TOOL LAYERS</p>
+              <h3>六类工具，各做一件事</h3>
+              <p>
+                工具名称可以替换，分工不要混淆。出图负责候选，控制负责几何，
+                增强负责清晰度，动画负责时序，建模提供基准，后期负责统一交付。
+              </p>
+            </div>
+            <div class="tool-library-grid">
+              <article>
+                <span>01 / 出图</span>
+                <h4>潜空间氛围提案</h4>
+                <p>Midjourney · FLUX · Stable Diffusion · Nano Banana · Seedream</p>
+                <small>用于快速比较材质、光位与整体情绪。</small>
+              </article>
+              <article>
+                <span>02 / 控制</span>
+                <h4>几何与语义条件</h4>
+                <p>ComfyUI · ControlNet · IP-Adapter · LoRA · Inpainting</p>
+                <small>用于锁定深度、线稿、法线、材质 ID 与局部蒙版。</small>
+              </article>
+              <article>
+                <span>03 / 增强</span>
+                <h4>高分辨率重建</h4>
+                <p>Magnific · Krea · Topaz · 局部重绘</p>
+                <small>用于成图放大、边缘修复与材质细节补全。</small>
+              </article>
+              <article>
+                <span>04 / 动画</span>
+                <h4>镜头时序预演</h4>
+                <p>可灵 · Seedance · Runway · Veo · Luma</p>
+                <small>用于首尾帧之间补全局部运动与相机过程。</small>
+              </article>
+              <article>
+                <span>05 / 建模</span>
+                <h4>几何基准底稿</h4>
+                <p>SketchUp · Rhino · Tripo · Meshy</p>
+                <small>用于确认建筑尺度、投影关系与相机位置。</small>
+              </article>
+              <article>
+                <span>06 / 后期</span>
+                <h4>合成与色彩管理</h4>
+                <p>Photoshop · DaVinci · D5 · Enscape</p>
+                <small>用于统一 LUT、光比、锐度、蒙版与交付格式。</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="tool-workflow section-reveal">
+            <div class="tool-workflow-intro">
+              <p class="section-index">STANDARD WORKFLOW</p>
+              <h3>一条可追溯的标准链路</h3>
+              <p>
+                每一步都保留输入、版本与验收结果。出现问题时，先判断错误来自几何、
+                条件、材质还是后期，再回到对应层修复。
+              </p>
+            </div>
+            <ol class="workflow-steps">
+              <li>
+                <span>01</span>
+                <div>
+                  <h4>建立几何基准</h4>
+                  <p>确认轴网、层高、构件、相机和构图，输出白模或线稿。</p>
+                  <em>模型 / SketchUp / Rhino</em>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h4>生成控制条件</h4>
+                  <p>导出 Depth、Canny、Normal 与材质 ID，检查它们是否对应同一机位。</p>
+                  <em>控制图 / 蒙版 / 条件权重</em>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h4>受控生成候选</h4>
+                  <p>固定 seed 与相机，只搜索材质、光照和环境，不接受拓扑漂移。</p>
+                  <em>ComfyUI / FLUX / SD</em>
+                </div>
+              </li>
+              <li>
+                <span>04</span>
+                <div>
+                  <h4>放大与局部修复</h4>
+                  <p>先重建分辨率，再修复人物、植被、天空、材质边缘与拼缝。</p>
+                  <em>Magnific / Topaz / Inpainting</em>
+                </div>
+              </li>
+              <li>
+                <span>05</span>
+                <div>
+                  <h4>统一后期并验收</h4>
+                  <p>统一 LUT、光比、锐度与输出规格，逐项核对几何和材质一致性。</p>
+                  <em>Photoshop / DaVinci / D5</em>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="tool-caution section-reveal">
+            <p>三条使用底线</p>
+            <div>
+              <span>不要用风格模型修改建筑结构</span>
+              <span>不要把放大当作几何修复</span>
+              <span>不要用一次随机命中替代验收标准</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="prompt-section" id="prompt" aria-labelledby="prompt-title">
+        <div class="section prompt-inner">
+          <div class="section-heading section-reveal">
+            <div>
+              <p class="section-index">03 / PROMPT LAB</p>
+              <h2 id="prompt-title">
+                同一张图
+                <span>两种写法</span>
+              </h2>
+            </div>
+            <p class="section-note">
+              形容词让模型补猜；可执行条件让偏差有迹可循。
+            </p>
+          </div>
+
+          <div class="prompt-mode section-reveal" aria-label="提示词写法对比">
+            <div class="prompt-mode-tabs" role="tablist" aria-label="切换写法">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="is-active"
+                data-prompt-mode="adjective"
+              >
+                <span>×</span> 形容词堆
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-prompt-mode="condition"
+              >
+                <span>✓</span> 可执行条件
+              </button>
+            </div>
+            <div class="prompt-mode-panels">
+              <article class="prompt-mode-panel is-active" data-prompt-panel="adjective">
+                <p class="prompt-big">高端 · 大气 · 国际范 · 高级感</p>
+                <p class="prompt-quote">
+                  “现代主义建筑，玻璃幕墙，很漂亮。阳光明媚，绿树成荫，人很多。8K，超写实，大师作品。”
+                </p>
+                <p class="prompt-insight">
+                  形容词缺少可测量条件。结构、镜头、材质和光影，只能交给模型猜。
+                </p>
+              </article>
+              <article class="prompt-mode-panel" data-prompt-panel="condition" hidden>
+                <p class="prompt-big">35mm · 石材 8% 反射 · 太阳高度角 15°</p>
+                <p class="prompt-quote">
+                  “35mm 镜头、f/8、机位 1.6 米；石材哑光，反射率 8%；西晒，右侧逆光；前中后景依次为人车、沿街界面、塔楼。”
+                </p>
+                <p class="prompt-insight">
+                  参数化条件可复用、可对照，也能定位偏差究竟来自哪一层。
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="prompt-lab section-reveal">
+            <div class="prompt-controls">
+              <div class="prompt-control-heading">
+                <span>BUILD A PROMPT</span>
+                <p>选择四项条件，生成一段可直接改用的提示词。</p>
+              </div>
+
+              <fieldset class="prompt-group">
+                <legend>01 / 建筑类型</legend>
+                <div class="chip-row">
+                  <button type="button" class="chip is-selected" data-prompt-key="type" data-value="住宅洋房沿街透视">
+                    住宅洋房
+                  </button>
+                  <button type="button" class="chip" data-prompt-key="type" data-value="商业内街人视">
+                    商业内街
+                  </button>
+                  <button type="button" class="chip" data-prompt-key="type" data-value="售楼处入口透视">
+                    售楼处
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset class="prompt-group">
+                <legend>02 / 镜头</legend>
+                <div class="chip-row">
+                  <button type="button" class="chip is-selected" data-prompt-key="lens" data-value="35mm 镜头、f/8、机位高 1.6 米、一点透视">
+                    35mm
+                  </button>
+                  <button type="button" class="chip" data-prompt-key="lens" data-value="50mm 镜头、f/5.6、机位高 1.5 米、两点透视">
+                    50mm
+                  </button>
+                  <button type="button" class="chip" data-prompt-key="lens" data-value="85mm 镜头、f/4、机位高 1.6 米、压缩透视">
+                    85mm
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset class="prompt-group">
+                <legend>03 / 材质</legend>
+                <div class="chip-row">
+                  <button
+                    type="button"
+                    class="chip is-selected"
+                    data-prompt-key="material"
+                    data-value="石材哑光、反射率约 8%、可见竖向雨痕"
+                  >
+                    哑光石材
+                  </button>
+                  <button
+                    type="button"
+                    class="chip"
+                    data-prompt-key="material"
+                    data-value="金属铝板与玻璃、拼缝高光清晰、玻璃反射天空"
+                  >
+                    金属 + 玻璃
+                  </button>
+                  <button
+                    type="button"
+                    class="chip"
+                    data-prompt-key="material"
+                    data-value="暖色石材、表面微湿、檐口有细窄高光"
+                  >
+                    暖色石材
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset class="prompt-group">
+                <legend>04 / 光线与时间</legend>
+                <div class="chip-row">
+                  <button
+                    type="button"
+                    class="chip is-selected"
+                    data-prompt-key="light"
+                    data-value="西晒、太阳高度角约 15°、右侧逆光、5600K 傍晚"
+                  >
+                    傍晚侧逆光
+                  </button>
+                  <button
+                    type="button"
+                    class="chip"
+                    data-prompt-key="light"
+                    data-value="雨后漫射光、柔和阴影、6500K 冷灰天空"
+                  >
+                    雨后柔光
+                  </button>
+                  <button
+                    type="button"
+                    class="chip"
+                    data-prompt-key="light"
+                    data-value="正午顶光、硬阴影、5400K 高对比日照"
+                  >
+                    正午硬光
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="prompt-output-panel">
+              <div class="prompt-output-meta">
+                <span>LIVE PROMPT</span>
+                <span>CN / MODEL-READY</span>
+              </div>
+              <p id="prompt-output">
+                住宅洋房沿街透视，前中后景：人行道与行人 / 石材与玻璃立面 / 塔楼与夕阳天空。35mm
+                镜头、f/8、机位高 1.6 米、一点透视、画面不倾斜。石材哑光、反射率约
+                8%、可见竖向雨痕。西晒、太阳高度角约 15°、右侧逆光、5600K 傍晚。
+              </p>
+              <div class="prompt-output-actions">
+                <button class="button button-dark" type="button" data-copy-prompt>
+                  复制提示词
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <span>改图只改形体、场地、时间</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section storyboard-section"
+        id="storyboard"
+        aria-labelledby="storyboard-title"
+      >
+        <div class="section-heading section-light section-reveal">
+          <div>
+            <p class="section-index">04 / STORYBOARD</p>
+            <h2 id="storyboard-title">
+              一个屋顶
+              <span>七种看法</span>
+            </h2>
+          </div>
+          <p class="section-note">
+            点击缩略图换机位，也可以用键盘左右方向键浏览。
+          </p>
+        </div>
+
+        <div class="story-stage-wrap section-reveal" data-storyboard tabindex="0">
+          <div class="story-stage">
+            <img
+              src="assets/story-01.webp"
+              alt="远景中人物在屋顶连廊行走"
+              width="2200"
+              height="1090"
+              data-story-image
+            />
+            <div class="story-shade" aria-hidden="true"></div>
+            <span class="story-count" data-story-count>01 / 07</span>
+            <div class="story-caption">
+              <p data-story-kicker>远景 · 交代在哪</p>
+              <h3 data-story-title>她走过</h3>
+              <p data-story-description>
+                先用环境交代人物所在，再让镜头靠近动作。
+              </p>
+            </div>
+            <div class="story-controls">
+              <button type="button" aria-label="上一个镜头" data-story-prev>←</button>
+              <button type="button" aria-label="下一个镜头" data-story-next>→</button>
+            </div>
+          </div>
+
+          <div class="story-thumbs" role="tablist" aria-label="七个分镜机位">
+            <button
+              class="story-thumb is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-story-index="0"
+              data-image="assets/story-01.webp"
+              data-alt="远景中人物在屋顶连廊行走"
+              data-kicker="远景 · 交代在哪"
+              data-title="她走过"
+              data-description="先用环境交代人物所在，再让镜头靠近动作。"
+            >
+              <img src="assets/story-01.webp" alt="" loading="lazy" />
+              <span>01</span>
+              <small>远景 · 她在走</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="1"
+              data-image="assets/story-02.webp"
+              data-alt="中景中人物端着杯子"
+              data-kicker="中景 · 靠近动作"
+              data-title="停下来"
+              data-description="手和杯比建筑外观更快建立人物状态。"
+            >
+              <img src="assets/story-02.webp" alt="" loading="lazy" />
+              <span>02</span>
+              <small>中景 · 端杯</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="2"
+              data-image="assets/story-03.webp"
+              data-alt="人物背影在屋顶连廊向前走"
+              data-kicker="背影 · 跟随视线"
+              data-title="跟她走"
+              data-description="观众沿着肩线前进，空间开始变成体验。"
+            >
+              <img src="assets/story-03.webp" alt="" loading="lazy" />
+              <span>03</span>
+              <small>背影 · 跟拍</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="3"
+              data-image="assets/story-04.webp"
+              data-alt="黄昏空场屋顶远景"
+              data-kicker="大远景 · 留白"
+              data-title="空场"
+              data-description="让人物暂时离场，把呼吸和空间尺度留给建筑。"
+            >
+              <img src="assets/story-04.webp" alt="" loading="lazy" />
+              <span>04</span>
+              <small>大远景 · 空场</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="4"
+              data-image="assets/story-05.webp"
+              data-alt="斜线构图下人物在连廊行走"
+              data-kicker="斜线 · 制造动势"
+              data-title="向前"
+              data-description="斜线打破稳定，给下一段运动一个方向。"
+            >
+              <img src="assets/story-05.webp" alt="" loading="lazy" />
+              <span>05</span>
+              <small>斜线 · 动势</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="5"
+              data-image="assets/story-06.webp"
+              data-alt="玻璃幕墙前的人物室内镜头"
+              data-kicker="室内 · 等候"
+              data-title="转入室内"
+              data-description="景别变化带来新的信息：从路径走到停留。"
+            >
+              <img src="assets/story-06.webp" alt="" loading="lazy" />
+              <span>06</span>
+              <small>室内 · 等候</small>
+            </button>
+            <button
+              class="story-thumb"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-story-index="6"
+              data-image="assets/story-07.webp"
+              data-alt="侧光下人物回望的空间镜头"
+              data-kicker="侧光 · 收住情绪"
+              data-title="回望"
+              data-description="最后把光留给一个表情，让叙事停在人物身上。"
+            >
+              <img src="assets/story-07.webp" alt="" loading="lazy" />
+              <span>07</span>
+              <small>侧光 · 回望</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section compare-section"
+        id="iteration"
+        aria-labelledby="compare-title"
+      >
+        <div class="section-heading section-reveal">
+          <div>
+            <p class="section-index">05 / ITERATION</p>
+            <h2 id="compare-title">
+              同机位优化
+              <span>人做取舍，AI 执行</span>
+            </h2>
+          </div>
+          <p class="section-note">拖动中轴，比较同一形体的两种光线与材质。</p>
+        </div>
+
+        <div class="compare-layout section-reveal">
+          <div class="compare-frame" style="--split: 50%" data-compare>
+            <img
+              class="compare-image compare-after"
+              src="assets/compare-after.webp"
+              alt="优化版建筑表现，傍晚侧逆光与金属材质"
+              width="2200"
+              height="1553"
+            />
+            <div class="compare-before-layer">
+              <img
+                class="compare-image"
+                src="assets/compare-before.webp"
+                alt="初版建筑表现，白平衡平且材质发灰"
+                width="2000"
+                height="1413"
+              />
+            </div>
+            <span class="compare-label compare-label-before">初版 / BEFORE</span>
+            <span class="compare-label compare-label-after">优化版 / AFTER</span>
+            <div class="compare-divider" aria-hidden="true">
+              <span><i>↔</i></span>
+            </div>
+            <input
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="拖动比较优化前后"
+              data-compare-range
+            />
+          </div>
+
+          <div class="compare-notes">
+            <article>
+              <span>01</span>
+              <h3>只改光位</h3>
+              <p>上午顺光改成傍晚侧逆光，檐口重新落下投影。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>只改材质</h3>
+              <p>金属颗粒、玻璃反射温度与石材质感被重新拉开。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>不改设计</h3>
+              <p>形体与机位保持不动，所有判断仍能回到原模型核对。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section motion-section" id="motion" aria-labelledby="motion-title">
+        <div class="section-heading section-light section-reveal">
+          <div>
+            <p class="section-index">06 / MOTION</p>
+            <h2 id="motion-title">
+              人定叙事
+              <span>AI 补运动</span>
+            </h2>
+          </div>
+          <p class="section-note">
+            辽阳项目动画片段，从 12 秒开始，保留约 26 秒。人物动线与相机轨迹由人编排。
+          </p>
+        </div>
+
+        <div class="motion-layout section-reveal">
+          <div class="video-frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/film-poster.webp"
+              data-film
+            >
+              <source src="assets/site-film.mp4" type="video/mp4" />
+              你的浏览器不支持视频播放，可
+              <a href="assets/site-film.mp4">下载影片</a>。
+            </video>
+            <button class="video-cover" type="button" data-video-start>
+              <img src="assets/film-poster.webp" alt="" />
+              <span class="video-cover-shade" aria-hidden="true"></span>
+              <span class="video-play" aria-hidden="true"><i></i></span>
+              <span class="video-cover-copy">
+                <small>PLAY FILM / 00:26</small>
+                <strong>辽阳项目 · 建筑动画</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="motion-notes">
+            <div class="motion-rule">
+              <span>01</span>
+              <div>
+                <h3>先有静帧</h3>
+                <p>同一机位先出 3–5 张定稿作为时序锚点。静帧不通过，进入视频只会放大错误。</p>
+              </div>
+            </div>
+            <div class="motion-rule">
+              <span>02</span>
+              <div>
+                <h3>首尾帧锁住</h3>
+                <p>首帧定构图，尾帧定终点；中间交给时序模型完成运动。</p>
+              </div>
+            </div>
+            <div class="motion-rule">
+              <span>03</span>
+              <div>
+                <h3>单镜 5–10 秒</h3>
+                <p>在剪辑点统一曝光、色温与遮挡，按段隔离风险。</p>
+              </div>
+            </div>
+            <div class="motion-rule">
+              <span>04</span>
+              <div>
+                <h3>运镜由人指定</h3>
+                <p>推、拉、摇、移、升，单镜只保留一条主运动轨迹。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading section-reveal">
+          <div>
+            <p class="section-index">07 / SELECTED STILLS</p>
+            <h2 id="gallery-title">
+              从日景到黄昏
+              <span>回到作品本身</span>
+            </h2>
+          </div>
+          <p class="section-note">点击任意作品，进入大图浏览。</p>
+        </div>
+
+        <div class="gallery-grid section-reveal">
+          <button
+            class="gallery-item gallery-wide"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-street.webp"
+            data-caption="城市街角 · 车流延时感"
+            data-alt="城市街角建筑与傍晚车流"
+          >
+            <img src="assets/gallery-street.webp" alt="" loading="lazy" />
+            <span><b>01</b><strong>城市街角</strong><small>日景 / 车流</small></span>
+          </button>
+          <button
+            class="gallery-item gallery-portrait"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-facade.webp"
+            data-caption="洋房局部 · 晨光"
+            data-alt="晨光中的洋房立面局部"
+          >
+            <img src="assets/gallery-facade.webp" alt="" loading="lazy" />
+            <span><b>02</b><strong>晨光立面</strong><small>材质 / 构造</small></span>
+          </button>
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-avenue.webp"
+            data-caption="沿街生活 · 人物与尺度"
+            data-alt="住宅街区中的人物与建筑"
+          >
+            <img src="assets/gallery-avenue.webp" alt="" loading="lazy" />
+            <span><b>03</b><strong>沿街生活</strong><small>人物 / 尺度</small></span>
+          </button>
+          <button
+            class="gallery-item gallery-portrait"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-balcony.webp"
+            data-caption="黄昏阳台 · 第二种情绪"
+            data-alt="黄昏阳台与远处城市"
+          >
+            <img src="assets/gallery-balcony.webp" alt="" loading="lazy" />
+            <span><b>04</b><strong>黄昏阳台</strong><small>情绪 / 城市</small></span>
+          </button>
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-sunset.webp"
+            data-caption="城市天际线 · 日落"
+            data-alt="日落中的城市天际线"
+          >
+            <img src="assets/gallery-sunset.webp" alt="" loading="lazy" />
+            <span><b>05</b><strong>日落天际</strong><small>半鸟瞰 / 逆光</small></span>
+          </button>
+          <button
+            class="gallery-item gallery-portrait"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-tower.webp"
+            data-caption="高层仰视 · 城市纵深"
+            data-alt="从下向上仰视高层建筑"
+          >
+            <img src="assets/gallery-tower.webp" alt="" loading="lazy" />
+            <span><b>06</b><strong>城市纵深</strong><small>仰视 / 塔楼</small></span>
+          </button>
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery
+            data-src="assets/gallery-commercial.webp"
+            data-caption="商业内街 · 夜色"
+            data-alt="夜色中的商业内街"
+          >
+            <img src="assets/gallery-commercial.webp" alt="" loading="lazy" />
+            <span><b>07</b><strong>夜色内街</strong><small>商业 / 灯光</small></span>
+          </button>
+          <button
+            class="gallery-item gallery-wide gallery-compare-tile"
+            type="button"
+            data-compare-open
+            aria-label="打开实景原片与优化后的前后对比"
+          >
+            <img
+              class="gallery-compare-before"
+              src="assets/gallery-evening.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="gallery-compare-after"
+              src="assets/gallery-evening-optimized.webp"
+              alt=""
+              loading="lazy"
+            />
+            <em class="gallery-half-label gallery-half-before">原片</em>
+            <em class="gallery-half-label gallery-half-after">优化后</em>
+            <em class="gallery-compare-open">打开对比 ↗</em>
+            <span><b>08</b><strong>街区实景优化</strong><small>原片 / 优化后 / 拖动对比</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <img src="assets/closing-tower.webp" alt="" loading="lazy" />
+        <div class="closing-shade" aria-hidden="true"></div>
+        <div class="closing-content section-reveal">
+          <p class="section-index">A FINAL NOTE</p>
+          <h2 id="closing-title">
+            工具会换
+            <span>判断不会</span>
+          </h2>
+          <p>
+            AI 可以从条件生成画面，却不能替你确认建筑是否成立。
+            人负责几何、审美、叙事与最终交付；模型只在明确约束内扩大候选、加速搜索。
+          </p>
+          <a class="button button-ghost" href="#top">
+            回到开头
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+        <footer class="site-footer">
+          <span>人为主导 · AI 辅助</span>
+          <span>建筑表现与动画 / 2026</span>
+          <span>INTERACTIVE EDITION</span>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-caption">
+      <div class="lightbox-shell">
+        <button class="lightbox-close" type="button" aria-label="关闭大图" data-lightbox-close>
+          ×
+        </button>
+        <img src="" alt="" data-lightbox-image />
+        <div class="lightbox-footer">
+          <button type="button" aria-label="上一张" data-lightbox-prev>←</button>
+          <p id="lightbox-caption" data-lightbox-caption></p>
+          <button type="button" aria-label="下一张" data-lightbox-next>→</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      class="lightbox compare-lightbox"
+      data-compare-lightbox
+      aria-labelledby="compare-lightbox-title"
+    >
+      <div class="compare-lightbox-shell">
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="关闭前后对比"
+          data-compare-lightbox-close
+        >
+          ×
+        </button>
+        <div class="compare-lightbox-head">
+          <p>REAL-PHOTO RETOUCH / BEFORE &amp; AFTER</p>
+          <h2 id="compare-lightbox-title">实景优化前后对比</h2>
+          <span>保持相机与几何，只重建材质、光照和环境层。</span>
+        </div>
+        <div class="compare-modal-frame" style="--split: 50%" data-modal-compare>
+          <img
+            src="assets/gallery-evening-optimized.webp"
+            alt="优化后的建筑实景，金属拼缝与玻璃反射更清晰"
+          />
+          <div class="compare-modal-before">
+            <img
+              src="assets/gallery-evening.webp"
+              alt="优化前的建筑实景原片，色调较灰且材质不明显"
+            />
+          </div>
+          <span class="compare-modal-label compare-modal-label-before">原片 / BEFORE</span>
+          <span class="compare-modal-label compare-modal-label-after">优化后 / AFTER</span>
+          <div class="compare-modal-divider" aria-hidden="true">
+            <span><i>↔</i></span>
+          </div>
+          <input
+            class="compare-range"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="拖动比较实景优化前后"
+            data-modal-compare-range
+          />
+        </div>
+        <div class="compare-lightbox-footer">
+          <span>DRAG TO COMPARE</span>
+          <p>铝板颗粒、拼缝高光、玻璃反射温度与檐口投影被重新建立，建筑形体与相机位置保持不变。</p>
+          <span>保持几何 / 只改表达</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast>提示词已复制</div>
+  </body>
+</html>
