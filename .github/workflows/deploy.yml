@@ -21,12 +21,7 @@ jobs:
     steps:
       - name: Download site package
         run: |
-          curl --fail -L -c cookies.txt \
-            "https://filebin.net/codex-arch-ai-20261212/github-site.zip" \
-            -o warning.html
-          curl --retry 5 --retry-delay 5 --fail -L -b cookies.txt \
-            "https://filebin.net/codex-arch-ai-20261212/github-site.zip" \
-            -o site.zip
+          curl --retry 3 --retry-delay 2 --fail -L 'https://storage.filebin.net/filebin/ea0e9fadc4cce2e2e9cc27003766f717916b1e3556aa9149bc444b09e6154230?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=GK352fd2505074fc9dde7fd2cb%2F20261212%2Fhel1-dc4%2Fs3%2Faws4_request&X-Amz-Date=20261212T032215Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&request-id=1873925464271515960&response-cache-control=max-age%3D900&response-content-disposition=inline%3B%20filename%3D%22github-site.zip%22&response-content-type=application%2Fzip&x-id=GetObject&X-Amz-Signature=689f5a4db4cc175556464a74cd0b56d54bbd3cdddd084c6c543f057b26939d95' -o site.zip
           unzip -tq site.zip
           mkdir -p public
           unzip -q site.zip -d public
