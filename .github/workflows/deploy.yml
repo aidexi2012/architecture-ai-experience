@@ -21,9 +21,13 @@ jobs:
     steps:
       - name: Download site package
         run: |
-          curl --retry 5 --retry-delay 5 --fail -L \
-            "https://efqoht-ip-171-11-196-17.tunnelmole.net/github-site.zip" \
+          curl --fail -L -c cookies.txt \
+            "https://filebin.net/codex-arch-ai-20261212/github-site.zip" \
+            -o warning.html
+          curl --retry 5 --retry-delay 5 --fail -L -b cookies.txt \
+            "https://filebin.net/codex-arch-ai-20261212/github-site.zip" \
             -o site.zip
+          unzip -tq site.zip
           mkdir -p public
           unzip -q site.zip -d public
       - name: Configure Pages
